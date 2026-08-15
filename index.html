@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VitalTrack</title>
+   <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#2FB695">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+                <h1>VitalTrack</h1>
+                <p>Suivi médical</p>
+            </div>
+        </div>
+
+        <button class="notification">
+            <i class="fa-regular fa-bell"></i>
+        </button>
+
+    </header>
+
+
+    <!-- ================= ACCUEIL ================= -->
+
+    <main id="homePage">
+
+        <section class="welcome">
+
+            <div>
+                <p class="small-text">Bonjour 👋</p>
+
+                <h2>
+                    Votre suivi,<br>
+                    <span>simplifié.</span>
+                </h2>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-user-nurse"></i>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTIQUES -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <strong id="patientCount">0</strong>
+                    <span>Patients</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <strong id="measureCount">0</strong>
+                    <span>Mesures</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AJOUT PATIENT -->
+
+        <section class="quick-action">
+
+            <button id="addPatientBtn">
+
+                <div class="action-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+
+                <div class="action-text">
+                    <strong>Ajouter un patient</strong>
+                    <span>Créer une nouvelle fiche patient</span>
+                </div>
+
+                <i class="fa-solid fa-chevron-right arrow"></i>
+
+            </button>
+
+        </section>
+
+
+        <!-- PATIENTS -->
+
+        <section class="patients-section">
+
+            <div class="section-title">
+                <h3>Patients récents</h3>
+
+                <button>
+                    Voir tout
+                </button>
+            </div>
+
+
+            <div id="patientsList" class="patients-list">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FICHE PATIENT ================= -->
+
+    <main id="patientPage" class="patient-page hidden">
+
+        <button id="backHome" class="back-button">
+            <i class="fa-solid fa-arrow-left"></i>
+            Retour
+        </button>
+
+
+        <!-- IDENTITÉ -->
+
+        <section class="patient-header">
+
+            <div id="patientAvatar" class="big-avatar">
+                JD
+            </div>
+
+            <div>
+
+                <h2 id="patientFullName">
+                    Patient
+                </h2>
+
+                <p id="patientDetails">
+                    0 ans • Homme
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONSTANTES -->
+
+        <section class="medical-section">
+
+            <div class="section-title">
+                <h3>Dernières constantes</h3>
+
+                <span id="lastMeasureDate">
+                    —
+                </span>
+            </div>
+
+
+            <div class="vitals-grid">
+
+                <div class="vital-card">
+
+                    <div class="vital-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <span>Tension</span>
+
+                    <strong id="bloodPressure">
+                        —
+                    </strong>
+
+                    <small>mmHg</small>
+
+                </div>
+
+
+                <div class="vital-card">
+
+                    <div class="vital-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <span>Fréquence cardiaque</span>
+
+                    <strong id="heartRate">
+                        —
+                    </strong>
+
+                    <small>bpm</small>
+
+                </div>
+
+
+                <div class="vital-card">
+
+                    <div class="vital-icon">
+                        <i class="fa-solid fa-lungs"></i>
+                    </div>
+
+                    <span>SpO₂</span>
+
+                    <strong id="oxygen">
+                        —
+                    </strong>
+
+                    <small>%</small>
+
+                </div>
+
+
+                <div class="vital-card">
+
+                    <div class="vital-icon">
+                        <i class="fa-solid fa-temperature-half"></i>
+                    </div>
+
+                    <span>Température</span>
+
+                    <strong id="temperature">
+                        —
+                    </strong>
+
+                    <small>°C</small>
+
+                </div>
+
+
+                <div class="vital-card full">
+
+                    <div class="vital-icon">
+                        <i class="fa-solid fa-lungs"></i>
+                    </div>
+
+                    <span>Fréquence respiratoire</span>
+
+                    <strong id="respiratoryRate">
+                        —
+                    </strong>
+
+                    <small>cycles/min</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NOUVELLE MESURE -->
+
+        <button id="newMeasureBtn" class="new-measure-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Nouvelle mesure
+
+        </button>
+
+
+        <!-- HISTORIQUE -->
+
+        <section class="history-section">
+
+            <div class="section-title">
+                <h3>Historique</h3>
+            </div>
+
+            <div id="historyList">
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" id="homeNav">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Accueil</span>
+
+        </button>
+
+
+        <button class="nav-item">
+
+            <i class="fa-solid fa-users"></i>
+
+            <span>Patients</span>
+
+        </button>
+
+
+        <button class="nav-add" id="navAddBtn">
+
+            <i class="fa-solid fa-plus"></i>
+
+        </button>
+
+
+        <button class="nav-item">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            <span>Suivi</span>
+
+        </button>
+
+
+        <button class="nav-item">
+
+            <i class="fa-solid fa-gear"></i>
+
+            <span>Réglages</span>
+
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- ================= MODAL PATIENT ================= -->
+
+<div class="modal" id="patientModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3>Nouveau patient</h3>
+
+                <p>Créer une fiche patient</p>
+
+            </div>
+
+            <button id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="patientForm">
+
+            <label>
+                Nom complet
+
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Ex : Jean Rakoto"
+                    required>
+            </label>
+
+
+            <label>
+                Âge
+
+                <input
+                    type="number"
+                    id="patientAge"
+                    placeholder="Ex : 45"
+                    min="0"
+                    required>
+            </label>
+
+
+            <label>
+                Sexe
+
+                <select id="patientSex" required>
+
+                    <option value="">
+                        Sélectionner
+                    </option>
+
+                    <option value="Homme">
+                        Homme
+                    </option>
+
+                    <option value="Femme">
+                        Femme
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <button class="submit-btn" type="submit">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Ajouter le patient
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MODAL MESURE ================= -->
+
+<div class="modal" id="measureModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3>Nouvelle mesure</h3>
+
+                <p>Enregistrer les constantes</p>
+
+            </div>
+
+            <button id="closeMeasureModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="measureForm">
+
+            <label>
+
+                Tension artérielle
+
+                <div class="double-input">
+
+                    <input
+                        type="number"
+                        id="systolic"
+                        placeholder="Syst."
+                        required>
+
+                    <span>/</span>
+
+                    <input
+                        type="number"
+                        id="diastolic"
+                        placeholder="Diast."
+                        required>
+
+                </div>
+
+            </label>
+
+
+            <label>
+
+                Fréquence cardiaque
+
+                <input
+                    type="number"
+                    id="heartRateInput"
+                    placeholder="Ex : 72"
+                    required>
+
+            </label>
+
+
+            <label>
+
+                SpO₂
+
+                <input
+                    type="number"
+                    id="oxygenInput"
+                    placeholder="Ex : 98"
+                    min="0"
+                    max="100"
+                    required>
+
+            </label>
+
+
+            <label>
+
+                Température
+
+                <input
+                    type="number"
+                    id="temperatureInput"
+                    placeholder="Ex : 36.7"
+                    step="0.1"
+                    required>
+
+            </label>
+
+
+            <label>
+
+                Fréquence respiratoire
+
+                <input
+                    type="number"
+                    id="respiratoryInput"
+                    placeholder="Ex : 16"
+                    required>
+
+            </label>
+
+
+            <button class="submit-btn" type="submit">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Enregistrer
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="app.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => {
+                console.log("VitalTrack : mode hors ligne activé ✅");
+            })
+            .catch(error => {
+                console.error("Erreur Service Worker :", error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>
